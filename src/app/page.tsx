@@ -40,7 +40,7 @@ export default function Page() {
     }
     load()
   }, [])
-
+  
   // Create chat using the inline form
   const handleCreateChat = async () => {
     try {
@@ -69,6 +69,23 @@ export default function Page() {
     setChats(prev => prev.filter(c => c.id !== id))
     if (selectedChat?.id === id) setSelectedChat(null)
   }
+
+
+  // const handleDelete = async (id: string) => {
+  //   try {
+  //     await deleteChat(id)
+  //     setChats(prev => prev.filter(c => c.id !== id))
+
+  //     if (selectedChat?.id === id) {
+  //       setSelectedChat(null)
+  //     }
+  //   } catch (err) {
+  //     console.error('Delete failed', err)
+  //     alert('Failed to delete chat')
+  //   }
+  // }
+
+
 
   const handleUpdateChat = (updated: Chat) => {
     setChats(prev => prev.map(c => (c.id === updated.id ? updated : c)))

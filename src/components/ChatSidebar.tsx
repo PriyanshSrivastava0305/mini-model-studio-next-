@@ -11,6 +11,7 @@ interface Props {
   onDelete: (id: string) => void
 }
 
+
 export default function ChatSidebar({ chats, selectedId, onSelect, onNewClick, onRename, onDelete }: Props) {
   return (
     <div className="w-70 bg-gray-800 p-3 flex flex-col gap-3">
@@ -28,7 +29,17 @@ export default function ChatSidebar({ chats, selectedId, onSelect, onNewClick, o
                   const newTitle = prompt('Rename chat', chat.title)
                   if (newTitle) onRename(chat.id, newTitle)
                 }}>Rename</button>
-                <button className="text-xs bg-red-600 px-1 rounded" onClick={() => { if (confirm('Delete chat?')) onDelete(chat.id) }}>Del</button>
+                <button
+                  className="text-xs bg-red-600 px-1 rounded"
+                  onClick={() => {
+                    if (confirm('Delete chat?')) onDelete(chat.id)
+                  }}
+                >
+                  Del
+                </button>
+
+
+
               </div>
             </div>
           </div>
